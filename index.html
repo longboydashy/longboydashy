@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Long Boy Dashy — Dash the Dachshund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ─── BRAND TOKENS ─── */
+:root {
+  --ink:        #111009;
+  --ink-soft:   #1E1C18;
+  --cream:      #F8F4ED;
+  --cream-dark: #EDE8DF;
+  --gold:       #C8864A;
+  --gold-light: #E2B98A;
+  --gold-pale:  #F5E6D3;
+  --muted:      #7A7268;
+  --rule:       rgba(200,134,74,0.22);
+  --serif:      'Playfair Display', Georgia, serif;
+  --sans:       'DM Sans', system-ui, sans-serif;
+  --nav-h:      68px;
+}
+
+/* ─── BASE ─── */
+body {
+  font-family: var(--sans);
+  background: var(--ink);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITY ─── */
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.serif-display {
+  font-family: var(--serif);
+  line-height: 1.08;
+  font-weight: 700;
+}
+.divider {
+  width: 48px; height: 1px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+
+/* ─── NAV ─── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  background: rgba(17,16,9,0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(200,134,74,0.12);
+  transition: background 0.3s;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--gold); font-style: normal; }
+.nav-links {
+  display: flex; gap: 2.2rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248,244,237,0.55);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,134,74,0.45);
+  padding: 0.5rem 1.1rem;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+/* hamburger */
+.nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--cream); transition: 0.3s; }
+.nav-mobile {
+  display: none; position: fixed; inset: 0; top: var(--nav-h);
+  background: var(--ink-soft); z-index: 190;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  font-size: 1.1rem; font-family: var(--serif); font-style: italic;
+  color: var(--cream); transition: color 0.2s;
+}
+.nav-mobile a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 5vw 6rem 7vw;
+  position: relative;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; right: 0; top: 15%; bottom: 15%;
+  width: 1px; background: var(--rule);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.hero-tag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+}
+.hero-h1 {
+  font-size: clamp(3.2rem, 5.5vw, 6rem);
+  margin-bottom: 0.15em;
+  color: var(--cream);
+}
+.hero-h1 em { color: var(--gold); font-style: italic; }
+.hero-handle {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+.hero-bio {
+  font-size: 1rem;
+  line-height: 1.82;
+  color: rgba(248,244,237,0.65);
+  max-width: 420px;
+  margin-bottom: 3rem;
+}
+.hero-stats {
+  display: flex; gap: 3rem; align-items: flex-start;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+.hero-stat {}
+.hero-stat-platform {
+  font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.3rem;
+}
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 2.6rem; font-weight: 700;
+  color: var(--cream); line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.hero-stat-label {
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.hero-right {
+  position: relative; overflow: hidden;
+  background: #1A1612;
+}
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(20%) contrast(1.05) brightness(0.88);
+}
+.hero-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(17,16,9,0.3) 0%, transparent 50%);
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(248,244,237,0.35);
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: bob 2s ease-in-out infinite;
+}
+.hero-scroll-hint::after {
+  content: '';
+  display: block; width: 1px; height: 36px;
+  background: rgba(200,134,74,0.5);
+}
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* ─── PHOTO STRIP ─── */
+#strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 260px;
+  border-top: 1px solid rgba(200,134,74,0.15);
+  border-bottom: 1px solid rgba(200,134,74,0.15);
+}
+.strip-item { overflow: hidden; background: #1C1A16; }
+.strip-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) brightness(0.75) contrast(1.1);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+.strip-item:hover img {
+  filter: grayscale(0%) brightness(0.9) contrast(1.05);
+  transform: scale(1.05);
+}
+
+/* ─── SECTION COMMON ─── */
+.section {
+  padding: 7rem 7vw;
+}
+.section-header { margin-bottom: 4rem; }
+.section-header .eyebrow { margin-bottom: 1rem; }
+.section-header h2 {
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  color: var(--cream);
+}
+.section-header p {
+  margin-top: 1rem;
+  font-size: 1rem; line-height: 1.75;
+  color: rgba(248,244,237,0.55);
+  max-width: 520px;
+}
+
+/* ─── ABOUT ─── */
+#about { background: var(--ink-soft); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img {
+  width: 100%; aspect-ratio: 3/4;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(15%) contrast(1.05);
+}
+.about-img-label {
+  position: absolute; bottom: -1px; left: -1px; right: -1px;
+  padding: 1.2rem 1.4rem;
+  background: var(--ink);
+  border-top: 1px solid var(--rule);
+  font-size: 0.62rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+}
+.about-content {}
+.about-content h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  color: var(--cream); margin-bottom: 1.5rem;
+}
+.about-content h2 em { color: var(--gold); }
+.about-body {
+  font-size: 0.95rem; line-height: 1.85;
+  color: rgba(248,244,237,0.6);
+  margin-bottom: 1.5rem;
+}
+.about-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-top: 2rem;
+}
+.about-tag {
+  font-size: 0.62rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,134,74,0.35);
+  padding: 0.45rem 0.9rem;
+}
+
+/* ─── SERVICES ─── */
+#services { background: var(--ink); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--rule);
+  margin-bottom: 2px;
+}
+.service-card {
+  padding: 2.8rem 2.2rem;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  transition: background 0.3s;
+}
+.service-card:last-child { border-right: none; }
+.service-card:hover { background: rgba(200,134,74,0.04); }
+.service-card.featured {
+  background: rgba(200,134,74,0.06);
+}
+.service-badge {
+  display: inline-block;
+  font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); background: var(--gold);
+  padding: 0.3rem 0.7rem;
+  margin-bottom: 1.5rem;
+}
+.service-price {
+  font-family: var(--serif);
+  font-size: 3.2rem; font-weight: 700;
+  color: var(--cream); line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.service-price sup {
+  font-size: 1rem; vertical-align: super;
+  color: var(--gold); font-family: var(--sans); font-weight: 400;
+}
+.service-title {
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.4rem;
+}
+.service-features { list-style: none; }
+.service-features li {
+  font-size: 0.88rem; color: rgba(248,244,237,0.6);
+  padding: 0.4rem 0;
+  display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.service-features li::before {
+  content: '';
+  display: block; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0; margin-top: 0.5rem;
+}
+
+.addons-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule);
+  border-top: none;
+}
+.addon {
+  padding: 1.6rem 2rem;
+  border-right: 1px solid var(--rule);
+}
+.addon:last-child { border-right: none; }
+.addon-price {
+  font-family: var(--serif); font-size: 1.6rem;
+  color: var(--gold); line-height: 1; margin-bottom: 0.4rem;
+}
+.addon-label {
+  font-size: 0.78rem; color: var(--muted); line-height: 1.5;
+}
+.services-note {
+  margin-top: 2rem;
+  font-size: 0.75rem; color: var(--muted);
+  font-style: italic; letter-spacing: 0.04em;
+}
+
+/* ─── AUDIENCE ─── */
+#audience { background: var(--ink-soft); }
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.platform-panel {
+  background: var(--ink-soft);
+  padding: 3rem 3rem;
+}
+.platform-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 2.5rem; padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.platform-name {
+  font-family: var(--serif); font-size: 1.4rem;
+  color: var(--cream); font-style: italic;
+}
+.platform-count {
+  font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold);
+}
+.stat-group-label {
+  font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1rem;
+  margin-top: 2rem;
+}
+.stat-group-label:first-of-type { margin-top: 0; }
+.stat-row {
+  display: flex; align-items: center;
+  gap: 0.8rem; margin-bottom: 0.7rem;
+}
+.stat-label {
+  font-size: 0.78rem; color: rgba(248,244,237,0.5);
+  width: 110px; flex-shrink: 0;
+}
+.stat-track {
+  flex: 1; height: 2px;
+  background: rgba(200,134,74,0.12);
+}
+.stat-fill {
+  height: 100%; background: var(--gold);
+  transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+}
+.stat-pct {
+  font-family: var(--serif); font-size: 0.9rem;
+  color: var(--cream); width: 40px; text-align: right; flex-shrink: 0;
+}
+.gender-split {
+  display: flex; gap: 1px; margin-top: 1rem;
+  height: 4px; overflow: hidden;
+}
+.gender-fill-w { background: var(--gold); transition: width 1s; }
+.gender-fill-m { background: rgba(200,134,74,0.3); flex: 1; }
+.gender-labels {
+  display: flex; justify-content: space-between;
+  margin-top: 0.6rem;
+}
+.gender-labels span {
+  font-size: 0.72rem; color: rgba(248,244,237,0.5);
+}
+.gender-labels strong {
+  font-family: var(--serif); font-style: italic;
+  font-size: 0.9rem; color: var(--cream); font-weight: 400;
+}
+
+/* ─── COLLABS ─── */
+#collabs { background: var(--ink); }
+.collabs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.collab-cell {
+  background: var(--ink);
+  padding: 2rem 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 2/1;
+  transition: background 0.25s;
+  cursor: default;
+}
+.collab-cell:hover { background: rgba(200,134,74,0.06); }
+.collab-cell span {
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-align: center; line-height: 1.5;
+  transition: color 0.25s;
+}
+.collab-cell:hover span { color: var(--gold-light); }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--cream); }
+#contact .eyebrow { color: var(--gold); }
+#contact h2 { color: var(--ink); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.contact-left {}
+.contact-left h2 {
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  color: var(--ink); margin-bottom: 1rem;
+}
+.contact-left h2 em { color: var(--gold); font-style: italic; }
+.contact-desc {
+  font-size: 0.95rem; line-height: 1.8;
+  color: rgba(17,16,9,0.55); max-width: 420px;
+  margin-bottom: 3rem;
+}
+.contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item {}
+.contact-item-label {
+  font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.35rem;
+}
+.contact-item a, .contact-item p {
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.05rem; color: var(--ink);
+  transition: color 0.2s;
+}
+.contact-item a:hover { color: var(--gold); }
+.contact-right {}
+.contact-form-wrap {
+  background: var(--ink);
+  padding: 3rem;
+}
+.form-field { margin-bottom: 1.5rem; }
+.form-field label {
+  display: block;
+  font-size: 0.6rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.6rem;
+}
+.form-field input,
+.form-field textarea {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid rgba(200,134,74,0.3);
+  padding: 0.6rem 0; color: var(--cream);
+  font-family: var(--sans); font-size: 0.95rem;
+  outline: none; transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.form-field textarea { resize: none; height: 90px; }
+.form-field input:focus,
+.form-field textarea:focus { border-bottom-color: var(--gold); }
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: rgba(248,244,237,0.2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-submit {
+  width: 100%; margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--gold); color: var(--ink);
+  font-family: var(--sans); font-size: 0.68rem;
+  font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; cursor: pointer;
+  border: none; transition: opacity 0.2s;
+}
+.form-submit:hover { opacity: 0.88; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 2rem 7vw;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(200,134,74,0.1);
+}
+.footer-logo {
+  font-family: var(--serif); font-size: 0.95rem;
+  font-style: italic; color: rgba(248,244,237,0.4);
+}
+.footer-logo span { color: var(--gold); font-style: normal; }
+.footer-note {
+  font-size: 0.65rem; letter-spacing: 0.08em;
+  color: rgba(248,244,237,0.2);
+}
+.footer-social {
+  display: flex; gap: 1.5rem;
+}
+.footer-social a {
+  font-size: 0.62rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(248,244,237,0.3); transition: color 0.2s;
+}
+.footer-social a:hover { color: var(--gold); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img { aspect-ratio: 16/9; }
+  .audience-grid { grid-template-columns: 1fr; }
+  .collabs-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 768px) {
+  :root { --nav-h: 58px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { height: 60vw; order: -1; }
+  .hero-left { padding: 3rem 6vw; }
+  .hero-left::after { display: none; }
+  #strip { grid-template-columns: repeat(3, 1fr); height: 180px; }
+  #strip .strip-item:nth-child(4),
+  #strip .strip-item:nth-child(5) { display: none; }
+  .services-grid { grid-template-columns: 1fr; border: none; }
+  .service-card { border-right: none; border: 1px solid var(--rule); margin-bottom: 2px; }
+  .addons-row { grid-template-columns: repeat(2, 1fr); }
+  .collabs-grid { grid-template-columns: repeat(2, 1fr); }
+  .platform-panel { padding: 2rem 1.5rem; }
+  .section { padding: 5rem 5vw; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-stats { gap: 2rem; }
+  .hero-stat-num { font-size: 2rem; }
+  .addons-row { grid-template-columns: 1fr 1fr; }
+  .collabs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ─── FADE-IN ON SCROLL ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">Long Boy <span>Dashy</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#collabs">Collabs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Work with Dash</a>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#audience" onclick="toggleMenu()">Audience</a>
+  <a href="#collabs" onclick="toggleMenu()">Collabs</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span class="eyebrow">UGC Creator · Pet & Lifestyle</span>
+    </div>
+    <h1 class="serif-display hero-h1">
+      Dash the<br><em>Dachshund</em>
+    </h1>
+    <p class="hero-handle">@longboydashy</p>
+    <p class="hero-bio">
+      A long-haired miniature dachshund with a big personality and a bigger presence online. Behind the camera is Dash's mum — a marketer with 15+ years in digital strategy and performance marketing. Cute content, created with intention.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <p class="hero-stat-platform">Instagram</p>
+        <p class="hero-stat-num">5K+</p>
+        <p class="hero-stat-label">Followers</p>
+      </div>
+      <div class="hero-stat">
+        <p class="hero-stat-platform">TikTok</p>
+        <p class="hero-stat-num">2K+</p>
+        <p class="hero-stat-label">Followers</p>
+      </div>
+      <div class="hero-stat">
+        <p class="hero-stat-platform">Reach</p>
+        <p class="hero-stat-num">AU</p>
+        <p class="hero-stat-label">Primary market</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!--
+      REPLACE THIS SRC with your actual hero image.
+      Ideal: a striking portrait of Dash, tall crop (3:4 or 2:3).
+      Upload to Wix Media Manager then paste the URL here.
+    -->
+    <img class="hero-img" src="https://placehold.co/900x1100/1A1612/C8864A?text=Add+Dash+Photo+Here" alt="Dash the Dachshund">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-scroll-hint">scroll</div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div id="strip">
+  <!--
+    REPLACE these 5 src values with Dash's actual photos.
+    Square or portrait crops work best here.
+    Upload to Wix Media Manager and paste the URLs.
+  -->
+  <div class="strip-item"><img src="https://placehold.co/300x260/1C1A16/888?text=Photo+1" alt="Dash 1"></div>
+  <div class="strip-item"><img src="https://placehold.co/300x260/161412/888?text=Photo+2" alt="Dash 2"></div>
+  <div class="strip-item"><img src="https://placehold.co/300x260/1C1A16/888?text=Photo+3" alt="Dash 3"></div>
+  <div class="strip-item"><img src="https://placehold.co/300x260/161412/888?text=Photo+4" alt="Dash 4"></div>
+  <div class="strip-item"><img src="https://placehold.co/300x260/1C1A16/888?text=Photo+5" alt="Dash 5"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <!--
+        REPLACE with a great portrait photo of Dash.
+        Tall crop (3:4) ideal. Upload via Wix Media Manager.
+      -->
+      <img class="about-img" src="https://placehold.co/600x800/1A1612/C8864A?text=Add+Dash+Portrait" alt="Dash the Dachshund">
+      <div class="about-img-label">Long Boy Dashy · Sydney, Australia</div>
+    </div>
+    <div class="about-content reveal">
+      <p class="eyebrow" style="margin-bottom:1.2rem;">Meet Dash</p>
+      <h2 class="serif-display">Scroll-stopping<br>content with <em>heart</em></h2>
+      <div class="divider"></div>
+      <p class="about-body">
+        Dash is a long-haired miniature dachshund with an expressive face and a very strong opinion about snacks. Known for his cheeky, relatable content, Dash creates videos that connect genuinely with modern pet owners — from playful trends to everyday moments.
+      </p>
+      <p class="about-body">
+        Behind the account is Dash's mum — a marketer with 15+ years in digital strategy and performance marketing. Every piece of content is not just cute, but created with intention, combining creativity with a strong understanding of what drives engagement, reach, and conversions.
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">Pet Content</span>
+        <span class="about-tag">UGC Creator</span>
+        <span class="about-tag">Lifestyle</span>
+        <span class="about-tag">Brand Partnerships</span>
+        <span class="about-tag">Australia</span>
+        <span class="about-tag">Trend-Aligned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="section-header reveal">
+    <p class="eyebrow">Services & Pricing</p>
+    <h2 class="serif-display">What Dash<br>can do for you</h2>
+    <p>High-performing, relatable content that converts views into clicks — and tail wags.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card featured">
+      <span class="service-badge">Best value</span>
+      <p class="service-price"><sup>$</sup>650</p>
+      <p class="service-title">Instagram Reel AND TikTok Video</p>
+      <ul class="service-features">
+        <li>15–30 seconds</li>
+        <li>Same asset, optimised for both platforms</li>
+        <li>Includes 1 round of revision</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <p class="service-price"><sup>$</sup>350</p>
+      <p class="service-title">Instagram Reel OR TikTok Video</p>
+      <ul class="service-features">
+        <li>15–30 seconds</li>
+        <li>Hook-driven, trend-aligned content</li>
+        <li>Includes 1 round of revision</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <p class="service-price"><sup>$</sup>300</p>
+      <p class="service-title">UGC Video for Brand Use</p>
+      <ul class="service-features">
+        <li>15–30 seconds</li>
+        <li>Suitable for organic or paid use</li>
+        <li>No posting requirement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="addons-row reveal">
+    <div class="addon">
+      <p class="addon-price">+$200</p>
+      <p class="addon-label">Paid usage rights<br><span style="color:var(--muted);font-size:0.72rem;">per month</span></p>
+    </div>
+    <div class="addon">
+      <p class="addon-price">+$150</p>
+      <p class="addon-label">Raw footage</p>
+    </div>
+    <div class="addon">
+      <p class="addon-price">+$150</p>
+      <p class="addon-label">Photo / story</p>
+    </div>
+    <div class="addon">
+      <p class="addon-price">+$100</p>
+      <p class="addon-label">Extended length<br><span style="color:var(--muted);font-size:0.72rem;">30–60 seconds</span></p>
+    </div>
+  </div>
+  <p class="services-note">All prices in AUD. Packages can be tailored based on campaign goals.</p>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience" class="section">
+  <div class="section-header reveal">
+    <p class="eyebrow">Audience Insights</p>
+    <h2 class="serif-display">Who follows <em>Dash</em></h2>
+    <p>Engaged pet lovers across Australia and beyond, skewing toward millennial women on Instagram and a broad cross-gender mix on TikTok.</p>
+  </div>
+
+  <div class="audience-grid reveal">
+    <div class="platform-panel">
+      <div class="platform-header">
+        <span class="platform-name">Instagram</span>
+        <span class="platform-count">5K+ followers</span>
+      </div>
+
+      <p class="stat-group-label">Age ranges</p>
+      <div class="stat-row">
+        <span class="stat-label">25–34</span>
+        <div class="stat-track"><div class="stat-fill" style="width:100%"></div></div>
+        <span class="stat-pct">40.3%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">35–44</span>
+        <div class="stat-track"><div class="stat-fill" style="width:67%"></div></div>
+        <span class="stat-pct">26.9%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">45–54</span>
+        <div class="stat-track"><div class="stat-fill" style="width:37%"></div></div>
+        <span class="stat-pct">14.9%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">18–24</span>
+        <div class="stat-track"><div class="stat-fill" style="width:21%"></div></div>
+        <span class="stat-pct">8.5%</span>
+      </div>
+
+      <p class="stat-group-label">Top countries</p>
+      <div class="stat-row">
+        <span class="stat-label">Australia</span>
+        <div class="stat-track"><div class="stat-fill" style="width:100%"></div></div>
+        <span class="stat-pct">40.3%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">United States</span>
+        <div class="stat-track"><div class="stat-fill" style="width:65%"></div></div>
+        <span class="stat-pct">26.0%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">United Kingdom</span>
+        <div class="stat-track"><div class="stat-fill" style="width:30%"></div></div>
+        <span class="stat-pct">12.3%</span>
+      </div>
+
+      <p class="stat-group-label">Gender</p>
+      <div class="gender-split">
+        <div class="gender-fill-w" style="width:67.8%"></div>
+        <div class="gender-fill-m"></div>
+      </div>
+      <div class="gender-labels">
+        <span><strong>67.8%</strong> Women</span>
+        <span><strong>32.2%</strong> Men</span>
+      </div>
+    </div>
+
+    <div class="platform-panel">
+      <div class="platform-header">
+        <span class="platform-name">TikTok</span>
+        <span class="platform-count">2K+ followers</span>
+      </div>
+
+      <p class="stat-group-label">Age ranges</p>
+      <div class="stat-row">
+        <span class="stat-label">35–44</span>
+        <div class="stat-track"><div class="stat-fill" style="width:100%"></div></div>
+        <span class="stat-pct">29.8%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">25–34</span>
+        <div class="stat-track"><div class="stat-fill" style="width:80%"></div></div>
+        <span class="stat-pct">23.7%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">45–54</span>
+        <div class="stat-track"><div class="stat-fill" style="width:56%"></div></div>
+        <span class="stat-pct">16.7%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">18–24</span>
+        <div class="stat-track"><div class="stat-fill" style="width:54%"></div></div>
+        <span class="stat-pct">16.2%</span>
+      </div>
+
+      <p class="stat-group-label">Top countries</p>
+      <div class="stat-row">
+        <span class="stat-label">Australia</span>
+        <div class="stat-track"><div class="stat-fill" style="width:100%"></div></div>
+        <span class="stat-pct">17.2%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">United States</span>
+        <div class="stat-track"><div class="stat-fill" style="width:91%"></div></div>
+        <span class="stat-pct">15.6%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">United Kingdom</span>
+        <div class="stat-track"><div class="stat-fill" style="width:49%"></div></div>
+        <span class="stat-pct">8.4%</span>
+      </div>
+
+      <p class="stat-group-label">Gender</p>
+      <div class="gender-split">
+        <div class="gender-fill-w" style="width:54.7%"></div>
+        <div class="gender-fill-m"></div>
+      </div>
+      <div class="gender-labels">
+        <span><strong>54.7%</strong> Men</span>
+        <span><strong>45.3%</strong> Women</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABS -->
+<section id="collabs" class="section">
+  <div class="section-header reveal">
+    <p class="eyebrow">Previous Collaborations</p>
+    <h2 class="serif-display">Brands Dash has<br>worked <em>with</em></h2>
+  </div>
+
+  <div class="collabs-grid reveal">
+    <div class="collab-cell"><span>Rogz Australia</span></div>
+    <div class="collab-cell"><span>DOG by Dr Lisa</span></div>
+    <div class="collab-cell"><span>The Good Boy Story</span></div>
+    <div class="collab-cell"><span>Wonder Fur Company</span></div>
+    <div class="collab-cell"><span>À La Carte</span></div>
+    <div class="collab-cell"><span>Oz Pup Culture</span></div>
+    <div class="collab-cell"><span>Ralis Animals</span></div>
+    <div class="collab-cell"><span>Ancestral Pets</span></div>
+    <div class="collab-cell"><span>Bunji Native Superfoods</span></div>
+    <div class="collab-cell"><span>Mimi &amp; Munch</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="background:var(--cream);">
+  <div class="contact-layout">
+    <div class="contact-left reveal">
+      <p class="eyebrow" style="margin-bottom:1.2rem;">Get in touch</p>
+      <h2 class="serif-display" style="color:var(--ink);font-size:clamp(2.2rem,3.5vw,3.2rem);margin-bottom:1rem;">
+        Let's work<br>together, <em style="color:var(--gold);">shall we?</em>
+      </h2>
+      <div class="divider"></div>
+      <p class="contact-desc">
+        Interested in a collaboration, ambassador program, or custom UGC campaign? Reach out — Dash is always open to meeting new friends (especially if treats are involved).
+      </p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <p class="contact-item-label">Email</p>
+          <a href="mailto:longboydashy@gmail.com">longboydashy@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <p class="contact-item-label">Phone</p>
+          <a href="tel:+61438770388">+61 0438 770 388</a>
+        </div>
+        <div class="contact-item">
+          <p class="contact-item-label">Instagram</p>
+          <a href="https://instagram.com/longboydashy" target="_blank">@longboydashy</a>
+        </div>
+        <div class="contact-item">
+          <p class="contact-item-label">TikTok</p>
+          <a href="https://tiktok.com/@longboydashy" target="_blank">@longboydashy</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div class="contact-form-wrap">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Your name</label>
+            <input type="text" placeholder="Jane Smith">
+          </div>
+          <div class="form-field">
+            <label>Brand / Company</label>
+            <input type="text" placeholder="Acme Pet Co.">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email address</label>
+          <input type="email" placeholder="hello@yourbrand.com">
+        </div>
+        <div class="form-field">
+          <label>What are you after?</label>
+          <textarea placeholder="Tell Dash what you have in mind..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Long Boy <span>Dashy</span></span>
+  <p class="footer-note">© 2025 Dash the Dachshund · All prices AUD · Sydney, Australia</p>
+  <div class="footer-social">
+    <a href="https://instagram.com/longboydashy" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/@longboydashy" target="_blank">TikTok</a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function handleSubmit() {
+  alert("Thanks! Dash will be in touch shortly. 🐾");
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
